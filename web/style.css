@@ -508,6 +508,12 @@ a.door--lit:hover { box-shadow: var(--sh-glow), 0 22px 50px -18px rgba(244, 189,
 .hint summary::-webkit-details-marker { display: none; }
 .hint summary small { margin-left: auto; font-weight: 400; color: var(--text-3); font-size: 13px; }
 .hint__body { padding: 0 16px 16px 44px; color: var(--text-2); font-size: 15.5px; line-height: 1.6; }
+/* avec Pixel, l'indice est un bouton qui le fait parler ; sans lui, le bloc dépliable */
+.hint--pixel { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; font: 600 16px/1.2 var(--f-ui); color: var(--amber-text); cursor: pointer; text-align: left; }
+.hint--pixel:hover { background: var(--surface-3); }
+.hint--pixel:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.hint--pixel small { margin-left: auto; font-weight: 400; color: var(--text-3); font-size: 13px; }
+html:not(.no-pixel) .hint--seul, .no-pixel .hint--pixel { display: none; }
 
 /* éditeur */
 .editor { background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-2); }
@@ -862,3 +868,61 @@ dialog.modal[open] { animation: modal-in .18s ease both; }
   .corrections .test__detail { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .corrections .test__detail dt { margin-top: 6px; }
 }
+
+/* ---------- Pixel, le lutin : sprite image par image, pixels nets ---------- */
+.pixel { --s: 2; position: relative; display: inline-flex; align-items: flex-end; gap: 10px; }
+.no-pixel .pixel, .no-pixel .pixel-dock { display: none !important; }
+.pixel--deco { pointer-events: none; }
+.pixel--deco .pixel__btn { height: calc(32px * var(--s)); cursor: default; }
+.pixel__btn {
+  display: flex; align-items: flex-end; justify-content: center; flex: none;
+  width: calc(32px * var(--s)); height: calc(40px * var(--s));
+  padding: 0; border: 0; background: none; cursor: pointer; border-radius: 10px;
+}
+.pixel__btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.pixel__sprite {
+  display: block; width: calc(32px * var(--s)); height: calc(var(--fh, 32) * 1px * var(--s));
+  background-repeat: no-repeat; background-size: calc(var(--n, 1) * 32px * var(--s)) 100%;
+  background-position: calc(var(--i, 0) * -32px * var(--s)) 0;
+  image-rendering: pixelated;
+}
+.pixel__btn:hover .pixel__sprite { filter: drop-shadow(0 0 6px rgba(244, 189, 80, .45)); }
+.pixel__bulle {
+  position: relative; margin: 0 0 calc(18px * var(--s)) !important; max-width: 30ch; padding: 8px 12px;
+  border-radius: 14px; background: var(--surface); color: var(--text); font: 500 14px/1.4 var(--f-ui);
+  box-shadow: inset 0 0 0 1px var(--border-strong), var(--sh-1);
+}
+.pixel__bulle::before { /* la pointe, vers Pixel */
+  content: ''; position: absolute; left: -6px; bottom: 12px; width: 12px; height: 12px; rotate: 45deg;
+  background: var(--surface); box-shadow: inset 1px -1px 0 0 var(--border-strong);
+}
+
+/* au village : devant les maisons, la bulle par-dessus le ciel */
+.scene { container: scene / inline-size; }
+.scene__stage { position: relative; }
+.pixel--village { --s: 3; position: absolute; left: 20%; bottom: 3%; translate: -50% 0; }
+.pixel--vers-g .pixel__sprite { transform: scaleX(-1); } /* la planche de profil regarde à droite */
+.pixel--village.pixel--bulle-g .pixel__bulle { left: auto; right: calc(100% + 2px); }
+.pixel--bulle-g .pixel__bulle::before { left: auto; right: -6px; box-shadow: inset -1px 1px 0 0 var(--border-strong); }
+.pixel--village .pixel__bulle { position: absolute; left: calc(100% + 2px); bottom: 0; width: max-content; max-width: 24ch; font-size: 13px; }
+@container scene (max-width: 480px) { .pixel--village { --s: 2; } .pixel--village .pixel__bulle { max-width: 19ch; } }
+
+/* page d'un exercice : sous l'éditeur, la bulle à côté */
+.pixel-dock { display: flex; margin-top: 14px; min-height: 80px; }
+.pixel--dock { --s: 3; }
+@container app (max-width: 760px) { .pixel--dock { --s: 2; } }
+
+/* encart de bienvenue */
+.welcome__pic .pixel { pointer-events: none; }
+.welcome__pic .pixel__btn { height: calc(32px * var(--s)); }
+.no-pixel .welcome__pic { display: none; }
+
+/* derrière la porte qui s'ouvre */
+.door3d__pixel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; opacity: 0; transition: opacity .3s ease .35s; }
+.is-open .door3d__pixel { opacity: 1; }
+.opening .door3d:has(.pixel) .door3d__num { inset: 0 0 38% 0; }
+.no-pixel .opening .door3d:has(.pixel) .door3d__num { inset: 0; }
+
+/* au résultat du test de niveau */
+.score__pixel { margin-left: auto; flex: none; }
+@container app (max-width: 520px) { .score__pixel { display: none; } }

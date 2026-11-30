@@ -3,13 +3,14 @@ import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
 import { chargerContenu, RACINE } from "./lib.mjs";
 
-const { meta, story, placement, jours, exercices } = chargerContenu();
+const { meta, story, placement, pixel, jours, exercices } = chargerContenu();
 
 const bundle = {
   meta,
   story,
   days: jours.map((j) => ({ day: j.day, concept: j.concept })),
   placement,
+  pixel,
   exercises: exercices,
   builtAt: new Date().toISOString(),
 };
