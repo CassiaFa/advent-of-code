@@ -872,6 +872,8 @@ dialog.modal[open] { animation: modal-in .18s ease both; }
 /* ---------- Pixel, le lutin : sprite image par image, pixels nets ---------- */
 .pixel { --s: 2; position: relative; display: inline-flex; align-items: flex-end; gap: 10px; }
 .no-pixel .pixel, .no-pixel .pixel-dock { display: none !important; }
+.pixel--deco { pointer-events: none; }
+.pixel--deco .pixel__btn { height: calc(32px * var(--s)); cursor: default; }
 .pixel__btn {
   display: flex; align-items: flex-end; justify-content: center; flex: none;
   width: calc(32px * var(--s)); height: calc(40px * var(--s));
@@ -898,7 +900,10 @@ dialog.modal[open] { animation: modal-in .18s ease both; }
 /* au village : devant les maisons, la bulle par-dessus le ciel */
 .scene { container: scene / inline-size; }
 .scene__stage { position: relative; }
-.pixel--village { --s: 3; position: absolute; left: 20%; bottom: 3%; }
+.pixel--village { --s: 3; position: absolute; left: 20%; bottom: 3%; translate: -50% 0; }
+.pixel--vers-g .pixel__sprite { transform: scaleX(-1); } /* la planche de profil regarde à droite */
+.pixel--village.pixel--bulle-g .pixel__bulle { left: auto; right: calc(100% + 2px); }
+.pixel--bulle-g .pixel__bulle::before { left: auto; right: -6px; box-shadow: inset -1px 1px 0 0 var(--border-strong); }
 .pixel--village .pixel__bulle { position: absolute; left: calc(100% + 2px); bottom: 0; width: max-content; max-width: 24ch; font-size: 13px; }
 @container scene (max-width: 480px) { .pixel--village { --s: 2; } .pixel--village .pixel__bulle { max-width: 19ch; } }
 
@@ -911,3 +916,13 @@ dialog.modal[open] { animation: modal-in .18s ease both; }
 .welcome__pic .pixel { pointer-events: none; }
 .welcome__pic .pixel__btn { height: calc(32px * var(--s)); }
 .no-pixel .welcome__pic { display: none; }
+
+/* derrière la porte qui s'ouvre */
+.door3d__pixel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; opacity: 0; transition: opacity .3s ease .35s; }
+.is-open .door3d__pixel { opacity: 1; }
+.opening .door3d:has(.pixel) .door3d__num { inset: 0 0 38% 0; }
+.no-pixel .opening .door3d:has(.pixel) .door3d__num { inset: 0; }
+
+/* au résultat du test de niveau */
+.score__pixel { margin-left: auto; flex: none; }
+@container app (max-width: 520px) { .score__pixel { display: none; } }

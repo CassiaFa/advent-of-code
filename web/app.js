@@ -381,6 +381,7 @@ function openDoor(n) {
       <div class="door3d door--c${n % 3}${n === 24 ? " door--noel" : ""}" aria-hidden="true">
         <div class="door3d__glow"></div>
         <div class="door3d__num">${n}</div>
+        <div class="door3d__pixel"></div>
         ${eclats}
         <div class="door3d__leaf"><span class="wreath"></span><span class="plaque">${n}</span><span class="knob"></span></div>
         <div class="door3d__cap"></div>
@@ -389,6 +390,11 @@ function openDoor(n) {
       <p class="opening__cap" aria-hidden="true"><span class="eyebrow">Jour ${n} sur 24</span><strong>${esc(storyOf(n).title)}</strong></p>
     </div>`;
   document.body.append(voile);
+  // Pixel attend derrière la porte et fait coucou quand elle s'ouvre.
+  const hote = pixelDeco(2);
+  voile.querySelector(".door3d__pixel").append(hote.el);
+  hote.jouer("repos", { boucle: true });
+  setTimeout(() => hote.jouer("coucou", { fois: 2 }), 450);
 
   let parti = false;
   const minuteurs = [];
@@ -435,6 +441,44 @@ function rendreBavard(pixel, cles) {
     pixel.jouer("coucou");
     pixel.dire(replique(cles));
   });
+}
+
+// Un Pixel purement décoratif (le texte autour dit déjà ce qui se passe) : ni focus, ni clic, ni bulle.
+function pixelDeco(echelle) {
+  const p = creerPixel({ echelle, classe: "pixel--deco" });
+  p.el.setAttribute("aria-hidden", "true");
+  p.bouton.tabIndex = -1;
+  return p;
+}
+
+// Au village, Pixel marche jusque sous une fenêtre (x en % de la scène), de profil, puis se retourne vers nous.
+let xPixel = 20; // sa position est gardée d'un passage à l'autre sur le calendrier
+let accueilFait = false; // il ne montre le bouton « Commencer » qu'une fois par visite
+function marcherVers(pixel, x, puis) {
+  const el = pixel.el;
+  const depart = xPixel;
+  xPixel = x;
+  el.classList.toggle("pixel--bulle-g", x > 55);
+  if (Math.abs(x - depart) < 1 || reduceMotion.matches) {
+    el.style.left = `${x}%`;
+    return false;
+  }
+  const duree = Math.round(Math.abs(x - depart) * 70); // environ 14 % de la scène par seconde
+  el.style.left = `${depart}%`;
+  el.classList.toggle("pixel--vers-g", x < depart);
+  pixel.jouer("marcher_profil", { boucle: true });
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      el.style.transition = `left ${duree}ms linear`;
+      el.style.left = `${x}%`;
+    })
+  );
+  setTimeout(() => {
+    el.style.transition = "";
+    el.classList.remove("pixel--vers-g");
+    if (el.isConnected) puis();
+  }, duree);
+  return true;
 }
 
 // Au village, Pixel s'occupe : de temps en temps une gorgée de café, ou un tour sur lui-même.
@@ -609,11 +653,32 @@ function showCalendar() {
   const lutin = creerPixel({ echelle: null, classe: "pixel--village" });
   $("#stage").querySelector(".pixel")?.remove();
   $("#stage").append(lutin.el);
-  if (reussis === 24) lutin.jouer("danser", { boucle: true });
-  else {
-    lutin.jouer(allume ? "sauter" : "repos", { boucle: !allume, fois: 2 });
-    flaner(lutin);
+  const fenetre = village.querySelector(".win--cur");
+  const premiereFois = reussis === 0 && !Object.keys(state.progress).length;
+  // Deux colonnes : le bouton « Commencer » est à gauche de la scène, Pixel peut le montrer du doigt.
+  const coteACote = getComputedStyle($(".hero__grid")).gridTemplateColumns.split(" ").length > 1;
+  if (reussis === 24) {
+    lutin.el.style.left = `${xPixel}%`;
+    lutin.jouer("danser", { boucle: true });
+  } else if (premiereFois && !accueilFait && suivant !== null) {
+    accueilFait = true;
+    lutin.el.style.left = `${xPixel}%`;
+    lutin.jouer(coteACote ? "montrer_gauche" : "coucou", { fois: coteACote ? 4 : 2 });
+    lutin.dire(replique("commencer"), 6000);
+  } else {
+    // Il rejoint la fenêtre du prochain jour (après un petit saut s'il revient d'une réussite).
+    // Centré sous la fenêtre, sans sortir de la scène.
+    const x = fenetre ? Math.min(91, Math.max(9, parseFloat(fenetre.style.left) + parseFloat(fenetre.style.width) / 2)) : xPixel;
+    const arriver = () => {
+      lutin.jouer("coucou");
+      lutin.dire(replique("fenetre"), 5000);
+    };
+    const partir = () => marcherVers(lutin, x, arriver) || lutin.jouer("repos", { boucle: true });
+    lutin.el.style.left = `${xPixel}%`;
+    if (allume && !reduceMotion.matches) lutin.jouer("sauter", { fois: 2, puis: partir });
+    else partir();
   }
+  if (reussis !== 24) flaner(lutin);
   rendreBavard(lutin, ["clic", "village"]);
   veiller(lutin);
   const ticks = Array.from({ length: 24 }, (_, i) => `<i class="tick${etats[i + 1] === "lit" ? " tick--on" : i + 1 === suivant ? " tick--cur" : ""}"></i>`).join("");
@@ -666,9 +731,7 @@ function showCalendar() {
         </div>
       </div>`;
     // Pixel salue : simple image animée ici, le titre dit déjà qui il est.
-    const salut = creerPixel({ echelle: 2, classe: "pixel--deco" });
-    salut.el.setAttribute("aria-hidden", "true");
-    salut.bouton.tabIndex = -1;
+    const salut = pixelDeco(2);
     $(".welcome__pic").append(salut.el);
     salut.jouer("coucou", { fois: 2 });
     $("#btn-welcome-test").addEventListener("click", () => openPlacement());
@@ -1077,8 +1140,9 @@ function showDay(n) {
       lutin.jouer("perplexe", { fois: 2 });
       lutin.dire(replique("erreur"), 7000);
     } else if (tout) {
-      lutin.jouer("sauter", { puis: () => lutin.jouer("danser", { fois: 2 }) });
-      lutin.dire(replique("reussite"), 6000);
+      // La nuit de Noël : la grande danse.
+      lutin.jouer("sauter", { puis: () => lutin.jouer("danser", { fois: n === 24 ? 8 : 2 }) });
+      lutin.dire(replique(n === 24 ? "noel" : "reussite"), n === 24 ? 10000 : 6000);
     } else {
       lutin.jouer("perplexe", { fois: 2 });
       lutin.dire(ratés.every((r) => r.hidden) ? replique("cache") : replique("echec", ratés.length), 7000);
@@ -1231,6 +1295,7 @@ function openPlacement() {
           <h2 id="dlg-title" tabindex="-1">On te propose : ${esc(info.label)}</h2>
           <p class="muted" style="margin-top: 6px">${pluriel(score, "bonne")} ${score > 1 ? "réponses" : "réponse"} sur ${questions.length}. Ce n'est qu'une suggestion.</p>
         </div>
+        <div class="score__pixel"></div>
       </div>
       <ul class="paliers" aria-label="Résultat par palier">
         ${paliers
@@ -1270,6 +1335,10 @@ function openPlacement() {
         <button class="btn btn--ghost" type="button" data-act="again">Refaire le test</button>
         <div class="right"><button class="btn btn--primary" type="button" data-act="apply">C'est parti en ${esc(info.label)}</button></div>
       </div>`;
+    // Pixel fête le résultat : il danse, quel que soit le niveau proposé.
+    const danseur = pixelDeco(2);
+    dlg.querySelector(".score__pixel").append(danseur.el);
+    danseur.jouer("danser", { fois: 4 });
     const appliquer = dlg.querySelector('[data-act="apply"]');
     dlg.querySelector(".lvls").addEventListener("click", (e) => {
       const bouton = e.target.closest(".lvl");

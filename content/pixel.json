@@ -14,6 +14,15 @@
     "Tu vois la fenêtre qui clignote ? C'est notre prochaine mission.",
     "La nuit est longue au Pôle. Parfait pour coder."
   ],
+  "commencer": [
+    "Par ici ! Clique sur le bouton pour ouvrir la première porte.",
+    "Prêt ? Le bouton « Commencer » ouvre la première porte. Je te suis !"
+  ],
+  "fenetre": [
+    "C'est cette fenêtre-là qu'il faut rallumer. On y va ?",
+    "La fenêtre au-dessus de moi : notre prochaine panne.",
+    "Je t'attends sous la prochaine fenêtre. Elle clignote, tu vois ?"
+  ],
   "jour": [
     "Je t'attends ici. Lance les tests quand tu veux.",
     "Lis bien les exemples : ils en disent plus long qu'on croit.",
@@ -45,6 +54,10 @@
     "Hein ? Je ne dormais pas ! Je… réfléchissais les yeux fermés.",
     "Oh, te revoilà ! J'ai rêvé d'une boucle infinie. Brr.",
     "Mmh… cinq minutes de plus… Non, c'est bon, je suis là !"
+  ],
+  "noel": [
+    "Joyeux Noël ! Tout Givreville brille, et c'est grâce à toi.",
+    "Le Registre est réparé, le traîneau peut partir. Joyeux Noël !"
   ],
   "danse": [
     "Tu l'as cherché !"

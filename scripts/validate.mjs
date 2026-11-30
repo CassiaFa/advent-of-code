@@ -68,7 +68,7 @@ if (paliers.length && paliers[0].level !== niveaux[0]) echec("placement.json", `
 
 console.log("Pixel");
 // Les répliques de Pixel, tirées au hasard par la webapp selon le contexte.
-const REPLIQUES = ["clic", "village", "jour", "execution", "reussite", "echec", "cache", "erreur", "reveil", "danse"];
+const REPLIQUES = ["clic", "village", "commencer", "fenetre", "jour", "execution", "reussite", "echec", "cache", "erreur", "reveil", "noel", "danse"];
 for (const cle of REPLIQUES) {
   const liste = contenu.pixel?.[cle];
   if (!Array.isArray(liste) || !liste.length) {
