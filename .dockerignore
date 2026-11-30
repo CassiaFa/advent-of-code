@@ -1,0 +1,17 @@
+# Seuls package.json, scripts/, runner/, content/ et web/ entrent dans l'image.
+.git
+.github
+.claude
+node_modules
+advent-work
+design
+resources
+cli
+docs
+web/data
+web/runner
+**/__pycache__
+**/.DS_Store
+*.md
+Dockerfile
+.dockerignore

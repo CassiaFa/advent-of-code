@@ -22,4 +22,15 @@ node cli/advent.mjs init 1 --lang python
 node cli/advent.mjs check 1 --lang python
 ```
 
+## Avec Docker
+
+L'image assemble le contenu avec Node, puis le sert avec nginx (non root, environ 75 Mo, sans Node à l'exécution) :
+
+```bash
+docker build -t advent-code .
+docker run --rm -p 8080:8080 advent-code     # ouvre http://localhost:8080
+```
+
+Le conteneur fonctionne en lecture seule (`--read-only --tmpfs /tmp`) et répond sur `/healthz`. Il ne sert que des fichiers statiques : le code des joueurs s'exécute dans leur navigateur. Une politique CSP limite les connexions à l'origine et au CDN de Pyodide ; ses empreintes de scripts sont recalculées à chaque construction (`scripts/csp.mjs`).
+
 Documentation : `CLAUDE.md` (règles et commandes), `ARCHITECTURE.md`, `ROADMAP.md`.
