@@ -1,0 +1,52 @@
+{
+  "clic": [
+    "Salut ! Moi, c'est Pixel. Je répare le Registre, et toi tu m'aides.",
+    "Givrebug déteste les fonctions bien nommées. Raison de plus.",
+    "Un bug, c'est juste une énigme qui ne s'est pas encore présentée.",
+    "Mère Noëlle dit que je parle trop. Je ne suis pas d'accord. Enfin, si. Un peu.",
+    "Si tu bloques, relis l'énoncé à voix haute. Ça marche aussi pour les lutins.",
+    "Mon bonnet tient tout seul. Le code, lui, a besoin de tests.",
+    "Encore un clic et je fais une démonstration de danse. Je préviens.",
+    "J'ai trois tasses de chocolat chaud dans le sang. Je suis prêt."
+  ],
+  "village": [
+    "Chaque fenêtre rallumée, c'est un bout de Givreville sauvé.",
+    "Tu vois la fenêtre qui clignote ? C'est notre prochaine mission.",
+    "La nuit est longue au Pôle. Parfait pour coder."
+  ],
+  "jour": [
+    "Je t'attends ici. Lance les tests quand tu veux.",
+    "Lis bien les exemples : ils en disent plus long qu'on croit.",
+    "Pas de panique, on y va une ligne à la fois."
+  ],
+  "execution": [
+    "Je vérifie…",
+    "Je fais tourner ça…",
+    "Calcul en cours, ne touche à rien…"
+  ],
+  "reussite": [
+    "Ça marche ! Givrebug n'a rien vu venir.",
+    "Tous les tests passent. Une fenêtre de plus s'allume !",
+    "Bravo ! Je savais que tu y arriverais. Enfin, j'espérais très fort."
+  ],
+  "echec": [
+    "Hmm. {n} test{s} résiste{nt} encore. Regarde ce qui était attendu.",
+    "Compare l'attendu et l'obtenu : la différence est souvent plus petite qu'on croit.",
+    "Pas grave, on réessaie. Givrebug ne gagne jamais à la fin."
+  ],
+  "cache": [
+    "Un test caché bloque. Pense aux cas limites : vide, zéro, un seul élément."
+  ],
+  "erreur": [
+    "Oups, le code s'est arrêté avant les tests. Lis le message d'erreur en rouge.",
+    "Une erreur avant même de commencer. Souvent une parenthèse ou un nom mal écrit."
+  ],
+  "reveil": [
+    "Hein ? Je ne dormais pas ! Je… réfléchissais les yeux fermés.",
+    "Oh, te revoilà ! J'ai rêvé d'une boucle infinie. Brr.",
+    "Mmh… cinq minutes de plus… Non, c'est bon, je suis là !"
+  ],
+  "danse": [
+    "Tu l'as cherché !"
+  ]
+}

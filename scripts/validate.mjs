@@ -66,6 +66,22 @@ paliers.forEach((p) => {
 });
 if (paliers.length && paliers[0].level !== niveaux[0]) echec("placement.json", `le premier palier doit proposer le niveau « ${niveaux[0]} »`);
 
+console.log("Pixel");
+// Les répliques de Pixel, tirées au hasard par la webapp selon le contexte.
+const REPLIQUES = ["clic", "village", "jour", "execution", "reussite", "echec", "cache", "erreur", "reveil", "danse"];
+for (const cle of REPLIQUES) {
+  const liste = contenu.pixel?.[cle];
+  if (!Array.isArray(liste) || !liste.length) {
+    echec("pixel.json", `« ${cle} » : liste de répliques manquante ou vide`);
+    continue;
+  }
+  liste.forEach((r, i) => {
+    if (typeof r !== "string" || !r.trim()) echec("pixel.json", `« ${cle} » n° ${i + 1} : réplique vide`);
+    else if (r.length > 120) alerte("pixel.json", `« ${cle} » n° ${i + 1} : ${r.length} caractères (120 conseillés, c'est une bulle)`);
+  });
+}
+for (const cle of Object.keys(contenu.pixel || {})) if (!REPLIQUES.includes(cle)) alerte("pixel.json", `clé inconnue : « ${cle} »`);
+
 console.log("Exercices");
 const ids = new Set();
 for (const jour of jours) {

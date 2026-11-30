@@ -18,13 +18,14 @@ export function chargerContenu() {
   const meta = lireJSON(join(CONTENU, "meta.json"));
   const story = lireJSON(join(CONTENU, "story.json"));
   const placement = lireJSON(join(CONTENU, "placement.json"));
+  const pixel = lireJSON(join(CONTENU, "pixel.json"));
 
   const dossier = join(CONTENU, "exercises");
   const fichiers = readdirSync(dossier).filter((f) => /^day-\d{2}\.json$/.test(f)).sort();
   const jours = fichiers.map((f) => ({ fichier: f, ...lireJSON(join(dossier, f)) }));
   const exercices = jours.flatMap((j) => j.exercises);
 
-  return { meta, story, placement, jours, exercices };
+  return { meta, story, placement, pixel, jours, exercices };
 }
 
 export function trouverExercice(contenu, jour, niveau) {
